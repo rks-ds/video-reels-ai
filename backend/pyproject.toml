@@ -1,0 +1,20 @@
+[tool.poetry]
+name = "video-cutter-ai-backend"
+version = "0.1.0"
+description = "Clip YouTube videos into 30s vertical reels (local)."
+authors = ["Video Cutter AI"]
+readme = "../README.md"
+packages = [{ include = "app" }]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.13"
+fastapi = "^0.115.0"
+uvicorn = { extras = ["standard"], version = "^0.32.0" }
+# yt-dlp must track YouTube changes; keep it on a recent release and update often
+# (`poetry run pip install -U yt-dlp`) if downloads start failing.
+yt-dlp = ">=2026.11.23"
+faster-whisper = "^1.1.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
